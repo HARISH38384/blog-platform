@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora | Premium Blogging Platform</title>
+  <meta name="description" content="A premium blogging platform featuring the Aurora Glow design system, interactive posting, and live threaded comments.">
+  
+  <!-- Google Fonts: Outfit and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Aurora Ambient Glow Backgrounds -->
+  <div class="aurora-glow glow-1"></div>
+  <div class="aurora-glow glow-2"></div>
+  <div class="aurora-glow glow-3"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#" class="logo-link" id="nav-logo">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <span class="logo-text">Aurora</span>
+        </div>
+      </a>
+      
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#" class="nav-link active" id="nav-home"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li class="auth-only"><a href="#" class="nav-link" id="nav-dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+          <li class="auth-only"><a href="#" class="nav-link btn-write" id="nav-create"><i class="fa-solid fa-pen-nib"></i> Write</a></li>
+        </ul>
+      </nav>
+
+      <div class="user-menu" id="user-menu-section">
+        <!-- Will be dynamically populated by JS -->
+        <a href="#" class="btn btn-outline" id="nav-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-content" id="main-content-area">
+    
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="home-view" class="view-section active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="hero-content">
+          <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Spark Your Curiosity</span>
+          <h1 class="hero-title">Step into the Light of <span class="gradient-text">Aurora Ideas</span></h1>
+          <p class="hero-subtitle">Express your creativity, share your wisdom, and connect with a community of thinkers under the aurora glow.</p>
+          
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Search articles, topics, or keywords...">
+            <button class="btn btn-primary" id="search-btn">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tag Filter Carousel -->
+      <div class="tags-container">
+        <h2 class="section-title-small">Popular Topics</h2>
+        <div class="tags-carousel" id="tags-carousel-list">
+          <button class="tag-chip active" data-tag="all">All Stories</button>
+          <!-- Rest populated by JS -->
+        </div>
+      </div>
+
+      <!-- Post Feed -->
+      <div class="feed-section">
+        <div class="feed-header">
+          <h2 class="feed-title" id="feed-heading-text">Latest Stories</h2>
+          <div class="feed-sorting">
+            <span class="sort-label">Sort:</span>
+            <button class="sort-btn active" id="sort-recent"><i class="fa-solid fa-clock"></i> New</button>
+            <button class="sort-btn" id="sort-popular"><i class="fa-solid fa-fire"></i> Popular</button>
+          </div>
+        </div>
+
+        <div id="posts-loading" class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Illuminating posts...</p>
+        </div>
+
+        <div id="posts-empty" class="empty-state hidden">
+          <i class="fa-solid fa-newspaper empty-icon"></i>
+          <h3>No stories found</h3>
+          <p>We couldn't find any articles matching your filters. Why not write one yourself?</p>
+          <button class="btn btn-primary mt-4" id="empty-create-btn">Create a Post</button>
+        </div>
+
+        <div class="posts-grid" id="posts-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== POST DETAILS VIEW ==================== -->
+    <section id="post-details-view" class="view-section hidden">
+      <div class="back-navigation">
+        <button class="btn-back" id="btn-back-to-list"><i class="fa-solid fa-arrow-left"></i> Back to feed</button>
+      </div>
+
+      <article class="post-detail-card">
+        <div class="post-detail-cover-container">
+          <img id="post-detail-cover" src="" alt="Post cover image">
+          <div class="post-detail-cover-overlay"></div>
+        </div>
+
+        <div class="post-detail-header">
+          <div class="post-detail-tags" id="post-detail-tags">
+            <!-- Tags go here -->
+          </div>
+          
+          <h1 id="post-detail-title" class="post-detail-title">Post Title</h1>
+          
+          <div class="post-detail-meta">
+            <div class="author-info">
+              <img id="post-detail-author-avatar" src="" alt="Author avatar" class="author-avatar-large">
+              <div>
+                <h4 id="post-detail-author-name">Author Name</h4>
+                <p id="post-detail-date">Published Date</p>
+              </div>
+            </div>
+            
+            <div class="post-detail-stats">
+              <span><i class="fa-solid fa-eye"></i> <span id="post-detail-views">0</span> views</span>
+              <span><i class="fa-solid fa-comments"></i> <span id="post-detail-comments-count">0</span> comments</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-detail-content" id="post-detail-content">
+          <!-- Content -->
+        </div>
+
+        <div class="post-actions-panel hidden" id="post-author-actions">
+          <button class="btn btn-outline btn-edit" id="btn-edit-post"><i class="fa-solid fa-pen-to-square"></i> Edit Article</button>
+          <button class="btn btn-danger btn-delete" id="btn-delete-post"><i class="fa-solid fa-trash-can"></i> Delete Article</button>
+        </div>
+      </article>
+
+      <!-- Comments Section -->
+      <section class="comments-section" id="comments-section-container">
+        <div class="comments-header">
+          <h2>Discussion (<span id="comments-header-count">0</span>)</h2>
+        </div>
+
+        <!-- Add Comment Box -->
+        <div class="add-comment-box" id="add-comment-box-wrapper">
+          <!-- Logged in state -->
+          <div class="comment-form-container" id="comment-form-auth">
+            <img id="current-user-comment-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=placeholder" alt="User avatar" class="author-avatar-small">
+            <form id="comment-form" class="comment-form">
+              <div class="textarea-wrapper">
+                <textarea id="comment-textarea" placeholder="Share your insights on this article..." rows="3" required></textarea>
+                <div class="textarea-actions">
+                  <span class="char-counter"><span id="comment-chars">0</span>/1000</span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-submit-comment">Post Comment</button>
+            </form>
+          </div>
+
+          <!-- Logged out state prompt -->
+          <div class="comment-prompt-container hidden" id="comment-form-guest">
+            <p>Join the conversation! Please log in to share your thoughts.</p>
+            <button class="btn btn-primary" id="comment-login-btn">Log In to Comment</button>
+          </div>
+        </div>
+
+        <!-- Comments List -->
+        <div id="comments-loading" class="loading-spinner small">
+          <div class="spinner"></div>
+          <p>Retrieving comments...</p>
+        </div>
+        
+        <div class="comments-list" id="comments-list">
+          <!-- Comments go here -->
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== POST EDITOR VIEW ==================== -->
+    <section id="post-editor-view" class="view-section hidden">
+      <div class="back-navigation">
+        <button class="btn-back" id="btn-cancel-editor"><i class="fa-solid fa-xmark"></i> Cancel</button>
+      </div>
+
+      <div class="editor-container">
+        <div class="editor-header">
+          <h2 id="editor-title">Create New Article</h2>
+          <p>Express your thoughts and styling in the editor below.</p>
+        </div>
+
+        <form id="post-editor-form" class="editor-form">
+          <div class="form-group">
+            <label for="editor-input-title">Article Title</label>
+            <input type="text" id="editor-input-title" placeholder="Give your story a catchy title..." required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="editor-input-image">Cover Image URL</label>
+              <input type="url" id="editor-input-image" placeholder="Paste Unsplash or custom image URL (optional)...">
+            </div>
+            <div class="form-group flex-1">
+              <label for="editor-input-tags">Tags (comma-separated)</label>
+              <input type="text" id="editor-input-tags" placeholder="tech, ideas, design...">
+            </div>
+          </div>
+
+          <!-- Image quick picker -->
+          <div class="quick-image-picker">
+            <span class="picker-label">Or choose a premium cover:</span>
+            <div class="picker-thumbnails">
+              <img class="picker-thumb active" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&auto=format&fit=crop&q=60" alt="Tech Desk">
+              <img class="picker-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=60" alt="Cyber Grid">
+              <img class="picker-thumb" src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&auto=format&fit=crop&q=60" alt="Abstract Aurora">
+              <img class="picker-thumb" src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&auto=format&fit=crop&q=60" alt="Luminous Codes">
+            </div>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="image-preview-container" id="editor-image-preview-wrap">
+            <img id="editor-image-preview" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&auto=format&fit=crop&q=60" alt="Preview">
+            <span class="preview-badge">Cover Preview</span>
+          </div>
+
+          <div class="form-group">
+            <div class="textarea-header">
+              <label for="editor-textarea-content">Article Content</label>
+              <div class="editor-formatting-toolbar">
+                <button type="button" class="format-btn" data-tag="b" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                <button type="button" class="format-btn" data-tag="i" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                <button type="button" class="format-btn" data-tag="h2" title="Header"><i class="fa-solid fa-heading"></i></button>
+                <button type="button" class="format-btn" data-tag="quote" title="Blockquote"><i class="fa-solid fa-quote-left"></i></button>
+                <button type="button" class="format-btn" data-tag="code" title="Code"><i class="fa-solid fa-code"></i></button>
+                <button type="button" class="format-btn" data-tag="link" title="Link"><i class="fa-solid fa-link"></i></button>
+              </div>
+            </div>
+            <textarea id="editor-textarea-content" placeholder="Once upon a time in the glowing grids of light..." rows="12" required></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" class="btn btn-outline" id="editor-btn-preview">Toggle Live Preview</button>
+            <button type="submit" class="btn btn-primary" id="editor-btn-submit">Publish Article</button>
+          </div>
+        </form>
+
+        <!-- Live Preview Modal/Div -->
+        <div class="editor-live-preview hidden" id="editor-live-preview-box">
+          <h3 class="preview-title">Live Preview</h3>
+          <hr class="preview-divider">
+          <div class="post-detail-content" id="preview-render-content">
+            <!-- Rendered preview content -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="dashboard-view" class="view-section hidden">
+      <div class="dashboard-header">
+        <div class="dashboard-welcome">
+          <h2>Creator Dashboard</h2>
+          <p>Welcome back, <span id="dashboard-username" class="gradient-text font-bold">Writer</span>! Here is your publication analytics.</p>
+        </div>
+        <button class="btn btn-primary" id="dashboard-write-btn"><i class="fa-solid fa-plus"></i> Write Article</button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-newspaper"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-articles-count">0</h3>
+            <p>Total Articles</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-views-count">0</h3>
+            <p>Total Views</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-comments"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-comments-count">0</h3>
+            <p>Total Comments</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- User's Articles Section -->
+      <div class="dashboard-posts-section">
+        <h3>Your Published Stories</h3>
+        
+        <div id="dashboard-loading" class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading your articles...</p>
+        </div>
+
+        <div id="dashboard-empty" class="empty-state hidden">
+          <i class="fa-solid fa-pen-nib empty-icon"></i>
+          <h3>No stories written yet</h3>
+          <p>You haven't published any articles yet. Share your stories with the world!</p>
+          <button class="btn btn-primary mt-4" id="dashboard-empty-write-btn">Write your first post</button>
+        </div>
+
+        <div class="dashboard-table-container">
+          <table class="dashboard-table hidden" id="dashboard-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Views</th>
+                <th>Tags</th>
+                <th>Published</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-posts-body">
+              <!-- JS Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTH VIEW ==================== -->
+    <section id="auth-view" class="view-section hidden">
+      <div class="auth-card-container">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</button>
+          </div>
+
+          <!-- Login Panel -->
+          <div class="auth-panel" id="panel-login">
+            <div class="panel-header">
+              <h2>Welcome Back</h2>
+              <p>Sign in to post articles and join the discussion.</p>
+            </div>
+            
+            <form id="login-form">
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-lock"></i>
+                  <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block mt-4" id="btn-login-submit">Sign In</button>
+            </form>
+          </div>
+
+          <!-- Register Panel -->
+          <div class="auth-panel hidden" id="panel-register">
+            <div class="panel-header">
+              <h2>Create Account</h2>
+              <p>Get started by setting up your writer profile.</p>
+            </div>
+            
+            <form id="register-form">
+              <div class="form-group">
+                <label for="register-username">Username</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-user"></i>
+                  <input type="text" id="register-username" placeholder="creative_mind" required autocomplete="username">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                  <input type="email" id="register-email" placeholder="writer@aurora.com" required autocomplete="email">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <div class="input-with-icon">
+                  <i class="fa-solid fa-lock"></i>
+                  <input type="password" id="register-password" placeholder="Min. 6 characters" minlength="6" required autocomplete="new-password">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block mt-4" id="btn-register-submit">Create Account</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="global-footer">
+    <div class="footer-container">
+      <div class="footer-info">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <span class="logo-text">Aurora</span>
+        </div>
+        <p>A sleek, glassmorphic space for sharing deep thoughts, coding insights, and bright ideas.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#" class="footer-link-item" data-target="home">Home Feed</a></li>
+            <li><a href="#" class="footer-link-item" data-target="login">Sign In</a></li>
+            <li><a href="#" class="footer-link-item" data-target="register">Join Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Tech Stack</h4>
+          <ul>
+            <li><a href="https://nodejs.org" target="_blank" rel="noopener">Node.js & Express</a></li>
+            <li><a href="https://mongodb.com" target="_blank" rel="noopener">MongoDB / JSON Database</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">Vanilla CSS3</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aurora Platform. Powered by Antigravity Design System.</p>
+    </div>
+  </footer>
+
+  <!-- App Scripting -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
